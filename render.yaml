@@ -1,0 +1,31 @@
+# Render Blueprint — FinPay Backend
+# Creates the PostgreSQL database AND the FastAPI Web Service.
+# Frontend is deployed separately from its own repo (finpay-frontend).
+
+databases:
+  - name: finpay-db
+    plan: free
+    region: singapore
+    databaseName: finpay
+
+services:
+  - type: web
+    name: finpay-backend
+    runtime: python
+    plan: free
+    region: singapore
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: finpay-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "10080"
+      - key: FRONTEND_URL
+        value: https://finpay-frontend.onrender.com
