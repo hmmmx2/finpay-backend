@@ -30,4 +30,4 @@ services:
       - key: ACCESS_TOKEN_EXPIRE_MINUTES
         value: "10080"
       - key: FRONTEND_URL
-        value: https://finpay-frontend.onrender.com
+        value: https://finpay-frontend-olo2.onrender.com
